@@ -1,0 +1,22 @@
+@model Porudzbina
+<table class="table align-middle">
+    <thead><tr><th>Proizvod</th><th>Cena</th><th>Količina</th><th class="text-end">Ukupno</th></tr></thead>
+    <tbody>
+        @foreach (var stavka in Model.Stavke)
+        {
+            <tr>
+                <td>@stavka.Proizvod?.Naziv</td>
+                <td>@Prikaz.Cena(stavka.Cena)</td>
+                <td>@stavka.Kolicina</td>
+                <td class="text-end">@Prikaz.Cena(stavka.Cena * stavka.Kolicina)</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot><tr><th colspan="3" class="text-end">Ukupno:</th><th class="text-end price">@Prikaz.Cena(Model.Ukupno)</th></tr></tfoot>
+</table>
+<dl class="row">
+    <dt class="col-sm-3">Adresa</dt><dd class="col-sm-9">@Model.Adresa</dd>
+    <dt class="col-sm-3">Telefon</dt><dd class="col-sm-9">@Model.Telefon</dd>
+    <dt class="col-sm-3">Datum isporuke</dt><dd class="col-sm-9">@Prikaz.Datum(Model.DatumIsporuke)</dd>
+    <dt class="col-sm-3">Čestitka</dt><dd class="col-sm-9">@(Model.TekstCestitke ?? "-")</dd>
+</dl>

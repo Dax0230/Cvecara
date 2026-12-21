@@ -1,0 +1,12 @@
+@model Proizvod
+<div class="card product-card h-100">
+    <a asp-controller="Proizvodi" asp-action="Detalji" asp-route-id="@Model.Id">
+        <img src="@Prikaz.Slika(Model.Slika)" class="card-img-top" alt="@Model.Naziv" />
+    </a>
+    <div class="card-body d-flex flex-column">
+        <div class="small text-muted">@Model.Kategorija?.Naziv · @Model.Tip</div>
+        <h5 class="card-title mb-1">@Model.Naziv</h5>
+        <p class="price mb-3">@Prikaz.Cena(Model.Cena)</p>
+        <a class="btn btn-outline-brand btn-sm mt-auto" asp-controller="Proizvodi" asp-action="Detalji" asp-route-id="@Model.Id">Detalji</a>
+    </div>
+</div>
