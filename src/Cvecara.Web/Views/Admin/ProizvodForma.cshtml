@@ -1,0 +1,65 @@
+@model Proizvod
+@{
+    ViewData["Title"] = Model.Id == 0 ? $"Novi {Model.Tip.ToLower()}" : $"Izmena: {Model.Naziv}";
+}
+
+<partial name="_AdminMeni" />
+<h1 class="section-title">@ViewData["Title"]</h1>
+
+<form asp-action="Sacuvaj@(Model.Tip)" method="post" style="max-width: 600px">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Naziv" class="form-label"></label>
+        <input asp-for="Naziv" class="form-control" />
+        <span asp-validation-for="Naziv" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="KategorijaId" class="form-label"></label>
+        <select asp-for="KategorijaId" class="form-select">
+            <option value="0">-- izaberite --</option>
+            @foreach (var k in ViewBag.Kategorije)
+            {
+                <option value="@k.Id">@k.Naziv</option>
+            }
+        </select>
+        <span asp-validation-for="KategorijaId" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Cena" class="form-label"></label>
+        <input asp-for="Cena" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="Cena" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Zaliha" class="form-label"></label>
+        <input asp-for="Zaliha" class="form-control" type="number" />
+        <span asp-validation-for="Zaliha" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Opis" class="form-label"></label>
+        <textarea asp-for="Opis" class="form-control" rows="3"></textarea>
+    </div>
+    @if (Model is Cvet cvet)
+    {
+        <div class="mb-3">
+            <label for="Boja" class="form-label">Boja</label>
+            <input id="Boja" name="Boja" value="@cvet.Boja" class="form-control" />
+        </div>
+    }
+    @if (Model is Buket buket)
+    {
+        <div class="mb-3">
+            <label for="BrojCvetova" class="form-label">Broj cvetova</label>
+            <input id="BrojCvetova" name="BrojCvetova" value="@buket.BrojCvetova" class="form-control" type="number" min="0" required />
+        </div>
+    }
+    <div class="mb-3">
+        <label asp-for="Slika" class="form-label"></label>
+        <input asp-for="Slika" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-brand">Sačuvaj</button>
+    <a asp-action="Proizvodi" class="btn btn-link">Odustani</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

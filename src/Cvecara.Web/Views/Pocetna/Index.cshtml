@@ -1,0 +1,18 @@
+@model List<Proizvod>
+@{
+    ViewData["Title"] = "Početna";
+}
+
+<div class="hero rounded p-5 mb-5">
+    <h1 class="display-5 fw-bold">Sveže cveće za svaki trenutak</h1>
+    <p class="lead">Ruže, tulipani, sobno cveće i buketi, uz dostavu na željeni datum i čestitku po vašoj želji.</p>
+    <a class="btn btn-brand btn-lg" asp-controller="Proizvodi" asp-action="Index">Pogledaj ponudu</a>
+</div>
+
+<h2 class="section-title">Izdvajamo iz ponude</h2>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    @foreach (var p in Model)
+    {
+        <div class="col"><partial name="_KarticaProizvoda" model="p" /></div>
+    }
+</div>

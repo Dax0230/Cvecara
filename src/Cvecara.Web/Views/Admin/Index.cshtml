@@ -1,0 +1,29 @@
+@model List<Proizvod>
+@{
+    ViewData["Title"] = "Admin panel";
+}
+
+<partial name="_AdminMeni" />
+<h1 class="section-title">Pregled</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card card-body"><div class="text-muted small">Proizvoda</div><div class="fs-3 fw-bold">@ViewBag.BrojProizvoda</div></div></div>
+    <div class="col-md-3"><div class="card card-body"><div class="text-muted small">Porudžbina</div><div class="fs-3 fw-bold">@ViewBag.BrojPorudzbina</div></div></div>
+    <div class="col-md-3"><div class="card card-body"><div class="text-muted small">Novih porudžbina</div><div class="fs-3 fw-bold text-warning">@ViewBag.BrojNovih</div></div></div>
+    <div class="col-md-3"><div class="card card-body"><div class="text-muted small">Promet</div><div class="fs-5 fw-bold">@Prikaz.Cena(ViewBag.Promet)</div></div></div>
+</div>
+
+<h4>Mala zaliha (manje od 5 kom.)</h4>
+@if (!Model.Any())
+{
+    <p class="text-muted">Svi proizvodi imaju dovoljno zalihe.</p>
+}
+<ul class="list-group" style="max-width: 500px">
+    @foreach (var p in Model)
+    {
+        <li class="list-group-item d-flex justify-content-between">
+            <a asp-action="IzmeniProizvod" asp-route-id="@p.Id">@p.Naziv</a>
+            <span class="badge bg-warning text-dark">@p.Zaliha kom.</span>
+        </li>
+    }
+</ul>

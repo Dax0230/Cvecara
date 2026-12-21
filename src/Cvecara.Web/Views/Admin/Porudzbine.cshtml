@@ -1,0 +1,25 @@
+@model List<Porudzbina>
+@{
+    ViewData["Title"] = "Porudžbine";
+}
+
+<partial name="_AdminMeni" />
+<h1 class="section-title">Porudžbine</h1>
+
+<table class="table align-middle">
+    <thead><tr><th>Broj</th><th>Kupac</th><th>Datum</th><th>Isporuka</th><th>Status</th><th class="text-end">Iznos</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>#@p.Id</td>
+                <td>@p.Korisnik?.ImePrezime</td>
+                <td>@Prikaz.Datum(p.DatumKreiranja)</td>
+                <td>@Prikaz.Datum(p.DatumIsporuke)</td>
+                <td><span class="badge @Prikaz.StatusBoja(p.Status)">@Prikaz.Status(p.Status)</span></td>
+                <td class="text-end">@Prikaz.Cena(p.Ukupno)</td>
+                <td class="text-end"><a asp-action="Porudzbina" asp-route-id="@p.Id" class="btn btn-outline-brand btn-sm">Otvori</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

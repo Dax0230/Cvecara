@@ -1,0 +1,40 @@
+@model Proizvod
+@{
+    ViewData["Title"] = Model.Naziv;
+}
+
+<a asp-action="Index" class="small">&laquo; Nazad na proizvode</a>
+<div class="row g-5 mt-1">
+    <div class="col-md-6">
+        <img src="@Prikaz.Slika(Model.Slika)" class="img-fluid rounded shadow-sm details-img" alt="@Model.Naziv" />
+    </div>
+    <div class="col-md-6">
+        <div class="text-muted">@Model.Kategorija?.Naziv · @Model.Tip</div>
+        <h1>@Model.Naziv</h1>
+        <p class="price fs-3">@Prikaz.Cena(Model.Cena)</p>
+        <p>@Model.Opis</p>
+
+        @if (Model is Cvet cvet)
+        {
+            <p><strong>Boja:</strong> @cvet.Boja</p>
+        }
+        @if (Model is Buket buket)
+        {
+            <p><strong>Broj cvetova:</strong> @buket.BrojCvetova</p>
+        }
+        <p><strong>Na stanju:</strong> @Model.Zaliha kom.</p>
+
+        @if (Model.Zaliha > 0)
+        {
+            <form asp-controller="Korpa" asp-action="Dodaj" method="post" class="d-flex gap-2" style="max-width: 300px">
+                <input type="hidden" name="proizvodId" value="@Model.Id" />
+                <input type="number" name="kolicina" value="1" min="1" max="@Model.Zaliha" class="form-control" />
+                <button type="submit" class="btn btn-brand">Dodaj u korpu</button>
+            </form>
+        }
+        else
+        {
+            <div class="alert alert-warning">Proizvod trenutno nije na stanju.</div>
+        }
+    </div>
+</div>

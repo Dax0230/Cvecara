@@ -1,0 +1,8 @@
+@model Porudzbina
+@{
+    ViewData["Title"] = $"Porudžbina #{Model.Id}";
+}
+
+<a asp-action="Index" class="small">&laquo; Moje porudžbine</a>
+<h1 class="section-title mt-2">Porudžbina #@Model.Id <span class="badge fs-6 @Prikaz.StatusBoja(Model.Status)">@Prikaz.Status(Model.Status)</span></h1>
+<partial name="_StavkePorudzbine" model="Model" />

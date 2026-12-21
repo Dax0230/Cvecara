@@ -1,0 +1,31 @@
+@model RegistracijaModel
+@{
+    ViewData["Title"] = "Registracija";
+}
+
+<div class="mx-auto" style="max-width: 420px">
+    <h1 class="section-title">Registracija</h1>
+    <form asp-action="Registracija" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+        <div class="mb-3">
+            <label asp-for="ImePrezime" class="form-label"></label>
+            <input asp-for="ImePrezime" class="form-control" />
+            <span asp-validation-for="ImePrezime" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Lozinka" class="form-label"></label>
+            <input asp-for="Lozinka" class="form-control" />
+            <span asp-validation-for="Lozinka" class="text-danger small"></span>
+        </div>
+        <button type="submit" class="btn btn-brand w-100">Napravi nalog</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

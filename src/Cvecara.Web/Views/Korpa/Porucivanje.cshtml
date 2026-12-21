@@ -1,0 +1,37 @@
+@model PorucivanjeModel
+@{
+    ViewData["Title"] = "Poručivanje";
+    var korpa = (Korpa)ViewBag.Korpa;
+}
+
+<h1 class="section-title">Poručivanje</h1>
+<p>Za plaćanje (pouzećem): <strong class="price">@Prikaz.Cena(korpa.Ukupno)</strong>, artikala: @korpa.BrojArtikala</p>
+
+<form asp-action="Porucivanje" method="post" style="max-width: 520px">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+    <div class="mb-3">
+        <label asp-for="Adresa" class="form-label"></label>
+        <input asp-for="Adresa" class="form-control" />
+        <span asp-validation-for="Adresa" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Telefon" class="form-label"></label>
+        <input asp-for="Telefon" class="form-control" />
+        <span asp-validation-for="Telefon" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DatumIsporuke" class="form-label"></label>
+        <input asp-for="DatumIsporuke" class="form-control" type="date" />
+        <span asp-validation-for="DatumIsporuke" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TekstCestitke" class="form-label"></label>
+        <textarea asp-for="TekstCestitke" class="form-control" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-brand">Potvrdi porudžbinu</button>
+    <a asp-action="Index" class="btn btn-link">Nazad u korpu</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

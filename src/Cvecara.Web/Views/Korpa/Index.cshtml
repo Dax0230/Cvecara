@@ -1,0 +1,36 @@
+@model Korpa
+@{
+    ViewData["Title"] = "Korpa";
+}
+
+<h1 class="section-title">Korpa</h1>
+
+@if (Model.JePrazna)
+{
+    <p>Korpa je prazna. <a asp-controller="Proizvodi" asp-action="Index">Pogledajte proizvode</a>.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead><tr><th>Proizvod</th><th>Cena</th><th>Količina</th><th class="text-end">Ukupno</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var stavka in Model.Stavke)
+            {
+                <tr>
+                    <td><img src="@Prikaz.Slika(stavka.Slika)" class="thumb me-2" alt="" />@stavka.Naziv</td>
+                    <td>@Prikaz.Cena(stavka.Cena)</td>
+                    <td>@stavka.Kolicina</td>
+                    <td class="text-end">@Prikaz.Cena(stavka.Iznos)</td>
+                    <td class="text-end">
+                        <form asp-action="Ukloni" method="post">
+                            <input type="hidden" name="proizvodId" value="@stavka.ProizvodId" />
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Ukloni</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot><tr><th colspan="3" class="text-end">Ukupno:</th><th class="text-end price">@Prikaz.Cena(Model.Ukupno)</th><th></th></tr></tfoot>
+    </table>
+    <a asp-action="Porucivanje" class="btn btn-brand btn-lg">Nastavi na poručivanje</a>
+}

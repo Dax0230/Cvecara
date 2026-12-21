@@ -1,0 +1,35 @@
+@model List<Proizvod>
+@{
+    ViewData["Title"] = "Proizvodi";
+}
+
+<partial name="_AdminMeni" />
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="section-title mb-0">Proizvodi</h1>
+    <div>
+        <a asp-action="NoviCvet" class="btn btn-brand">+ Novi cvet</a>
+        <a asp-action="NoviBuket" class="btn btn-brand">+ Novi buket</a>
+    </div>
+</div>
+
+<table class="table align-middle">
+    <thead><tr><th>Naziv</th><th>Tip</th><th>Kategorija</th><th class="text-end">Cena</th><th class="text-end">Zaliha</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Naziv</td>
+                <td>@p.Tip</td>
+                <td>@p.Kategorija?.Naziv</td>
+                <td class="text-end">@Prikaz.Cena(p.Cena)</td>
+                <td class="text-end">@p.Zaliha</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="IzmeniProizvod" asp-route-id="@p.Id" class="btn btn-outline-secondary btn-sm">Izmeni</a>
+                    <form asp-action="ObrisiProizvod" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('Obrisati proizvod?');">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Obriši</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

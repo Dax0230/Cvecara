@@ -1,0 +1,26 @@
+@model Kategorija
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Nova kategorija" : "Izmena kategorije";
+}
+
+<partial name="_AdminMeni" />
+<h1 class="section-title">@ViewData["Title"]</h1>
+
+<form asp-action="SacuvajKategoriju" method="post" style="max-width: 500px">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Naziv" class="form-label"></label>
+        <input asp-for="Naziv" class="form-control" />
+        <span asp-validation-for="Naziv" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Opis" class="form-label"></label>
+        <textarea asp-for="Opis" class="form-control" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-brand">Sačuvaj</button>
+    <a asp-action="Kategorije" class="btn btn-link">Odustani</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

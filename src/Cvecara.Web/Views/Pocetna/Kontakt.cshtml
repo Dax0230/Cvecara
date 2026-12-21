@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Kontakt";
+    // Mapa se prikazuje na osnovu adrese (Google Maps, bez API ključa)
+    var mapa = "https://maps.google.com/maps?q=" + Uri.EscapeDataString(PodaciCvecare.Adresa + ", " + PodaciCvecare.Grad) + "&output=embed";
+    var telefonLink = "tel:" + PodaciCvecare.Telefon.Replace(" ", "");
+}
+
+<h1 class="section-title">Kontakt</h1>
+<p class="lead">Imate pitanje, želite buket po porudžbini ili dostavu za poseban dan? Pozovite nas ili svratite.</p>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card card-body h-100">
+            <h5>📍 Adresa</h5>
+            <p>@PodaciCvecare.Adresa<br />@PodaciCvecare.Grad</p>
+
+            <h5>📞 Telefon</h5>
+            <p><a href="@telefonLink">@PodaciCvecare.Telefon</a></p>
+
+            <h5>✉️ E-mail</h5>
+            <p><a href="mailto:@PodaciCvecare.Email">@PodaciCvecare.Email</a></p>
+
+            <h5>🕒 Radno vreme</h5>
+            <ul class="list-unstyled mb-3">
+                @foreach (var red in PodaciCvecare.RadnoVreme)
+                {
+                    <li>@red</li>
+                }
+            </ul>
+
+            <h5>📷 Instagram</h5>
+            <p class="mb-0"><a href="https://instagram.com/@PodaciCvecare.Instagram" target="_blank" rel="noopener">@@@PodaciCvecare.Instagram</a></p>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <iframe src="@mapa" class="w-100 rounded border" style="min-height: 400px" loading="lazy" title="Mapa"></iframe>
+    </div>
+</div>

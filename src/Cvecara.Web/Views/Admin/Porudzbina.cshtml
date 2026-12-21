@@ -1,0 +1,20 @@
+@model Porudzbina
+@{
+    ViewData["Title"] = $"Porudžbina #{Model.Id}";
+}
+
+<partial name="_AdminMeni" />
+<h1 class="section-title">Porudžbina #@Model.Id <span class="badge fs-6 @Prikaz.StatusBoja(Model.Status)">@Prikaz.Status(Model.Status)</span></h1>
+<p class="text-muted">Kupac: @Model.Korisnik?.ImePrezime (@Model.Korisnik?.Email) · Poručeno: @Prikaz.Datum(Model.DatumKreiranja)</p>
+
+<partial name="_StavkePorudzbine" model="Model" />
+
+<form asp-action="PromeniStatus" asp-route-id="@Model.Id" method="post" class="d-flex gap-2" style="max-width: 400px">
+    <select name="status" class="form-select">
+        @foreach (var s in Enum.GetValues<StatusPorudzbine>())
+        {
+            <option value="@s" selected="@(s == Model.Status)">@Prikaz.Status(s)</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-brand">Promeni status</button>
+</form>
