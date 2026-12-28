@@ -1,0 +1,36 @@
+@model KatalogViewModel
+@{
+    ViewData["Title"] = "Proizvodi";
+}
+
+<h1 class="section-title">Proizvodi</h1>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input name="pretraga" value="@Model.Pretraga" class="form-control" placeholder="Pretraga po nazivu" />
+    </div>
+    <div class="col-md-4">
+        <select name="kategorijaId" class="form-select">
+            <option value="">Sve kategorije</option>
+            @foreach (var k in Model.Kategorije)
+            {
+                <option value="@k.Value" selected="@(k.Value == Model.KategorijaId?.ToString())">@k.Text</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-brand w-100">Traži</button>
+    </div>
+</form>
+
+@if (!Model.Proizvodi.Any())
+{
+    <div class="alert alert-info">Nema proizvoda za zadatu pretragu.</div>
+}
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    @foreach (var p in Model.Proizvodi)
+    {
+        <div class="col"><partial name="_KarticaProizvoda" model="p" /></div>
+    }
+</div>
