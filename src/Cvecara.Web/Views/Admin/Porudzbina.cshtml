@@ -1,0 +1,20 @@
+@model PorudzbinaViewModel
+@{
+    ViewData["Title"] = $"Porudžbina #{Model.Id}";
+}
+
+<partial name="_AdminMeni" />
+<h1 class="section-title">Porudžbina #@Model.Id <span class="badge fs-6 @Model.StatusBoja">@Model.Status</span></h1>
+<p class="text-muted">Kupac: @Model.Kupac (@Model.KupacEmail) · Poručeno: @Prikaz.Datum(Model.DatumKreiranja)</p>
+
+<partial name="_StavkePorudzbine" model="Model" />
+
+<form asp-action="PromeniStatus" asp-route-id="@Model.Id" method="post" class="d-flex gap-2" style="max-width: 400px">
+    <select name="status" class="form-select">
+        @foreach (var s in Model.Statusi)
+        {
+            <option value="@s.Value" selected="@s.Selected">@s.Text</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-brand">Promeni status</button>
+</form>
