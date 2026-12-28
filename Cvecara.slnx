@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Cvecara.BLL/Cvecara.BLL.csproj" />
+  <Project Path="Cvecara.DAL/Cvecara.DAL.csproj" />
+  <Project Path="Cvecara.Web/Cvecara.Web.csproj" />
+</Solution>
